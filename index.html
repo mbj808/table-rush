@@ -5190,7 +5190,7 @@
       { id: "meglo", label: "Meglo", file: "assets/audio/meglo.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "dark-bass", label: "Dark Bass", file: "assets/audio/dark-bass.mp3", unlockAt: BEAT_UNLOCK_STEP },
       { id: "brass", label: "Brass", file: "assets/audio/brass.mp3", unlockAt: BEAT_UNLOCK_STEP },
-      { id: "newbeat", label: "Cinematic Universe", file: "assets/audio/newbeat.mp3", unlockAt: BEAT_UNLOCK_STEP },
+      { id: "newbeat", label: "Cinematic Universe", file: "assets/audio/newbeat.mp3", unlockAt: BEAT_UNLOCK_STEP, gapless: { file: "assets/audio/newbeat-loop.mp3", start: 0.25, end: 48.25 } },
       { id: "popped", label: "Popped", file: "assets/audio/popped.mp3", unlockAt: BEAT_UNLOCK_STEP, gapless: { file: "assets/audio/popped-loop.mp3", start: 0.25, end: 16.25 } }
     ];
     // Mini games: one unlocks every streak of MINI_UNLOCK_STEP (20, 40 ... 160), separate from beats.
@@ -8751,7 +8751,7 @@
       };
       return a;
     }
-    // Gapless beats (Popped): an <audio> loop on Safari leaves a small gap or hiccup at every repeat (MP3 encoder padding),
+    // Gapless beats (Popped, Cinematic Universe): an <audio> loop on Safari leaves a small gap or hiccup at every repeat (MP3 encoder padding),
     // so a beat with a `gapless` entry in PLAY_TRACKS is decoded once with Web Audio and looped with loopStart/loopEnd.
     // The loop file has 0.25 s of the loop's own end in front of the loop and its start after it, so both loop points sit
     // inside the audio and stay seamless however a browser trims MP3 padding. This object answers the same calls the game
